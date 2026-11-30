@@ -4,7 +4,7 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write # 创建 Release 需要
+  contents: read
 
 jobs:
   # ① 前端静态导出（一次），产物给交叉编译各平台复用
@@ -91,6 +91,8 @@ jobs:
 
   # ③ 汇总所有 zip → 创建 GitHub Release
   release:
+    permissions:
+      contents: write
     needs: binaries
     runs-on: ubuntu-latest
     steps:
